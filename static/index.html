@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-fit, initial-scale=1.0" />
+  <title>Planificador Horario — Modern HTML/JS Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="logo.png" alt="Colegio Eduardo Galeano" class="school-logo" />
+        <div>
+          <h2>Planificador Pro</h2>
+          <span class="school-name">Colegio Eduardo Galeano</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label">Ciclo de Horarios</label>
+        <div class="cycle-toggle">
+          <button type="button" class="cycle-btn active" data-ciclo="1">1° Ciclo <small>(07:55)</small></button>
+          <button type="button" class="cycle-btn" data-ciclo="2">2° Ciclo <small>(08:10)</small></button>
+        </div>
+        <p class="cycle-info">El 2° ciclo desfasa los bloques de la mañana +15 min. La tarde es idéntica.</p>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="section-label" for="horas_contrato">Horas de contrato semanales</label>
+        <div class="input-number-wrapper">
+          <input type="number" id="horas_contrato" value="36" min="1" max="44" step="1" />
+          <span>hrs</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <button type="button" id="btn-reset" class="btn-reset">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reiniciar Todo
+        </button>
+      </div>
+
+      <div class="sidebar-footer-note">
+        <strong>Nota:</strong> Los recreos no entran en la proporción 65/35 (Estatuto Docente), pero sí se suman al tiempo total de permanencia en el colegio.
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Step 1: Wizard -->
+      <section class="glass-card" id="card-wizard">
+        <header class="card-header">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Tu Horario de Contrato</h3>
+            <p>Define los días y horas de tu jornada laboral habitual.</p>
+          </div>
+        </header>
+        <div class="card-body">
+          <div class="wizard-table-wrapper">
+            <table class="wizard-table">
+              <thead>
+                <tr>
+                  <th>Día</th>
+                  <th>Trabaja</th>
+                  <th>Ingreso</th>
+                  <th>Colación</th>
+                  <th>Salida Almuerzo</th>
+                  <th>Regreso</th>
+                  <th>Salida</th>
+                </tr>
+              </thead>
+              <tbody id="wizard-tbody">
+                <!-- Generado por JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="wizard-actions">
+            <div class="copy-box">
+              <label>Copiar desde:</label>
+              <select id="sel-dia-base">
+                <option value="Lun">Lunes</option>
+                <option value="Mar">Martes</option>
+                <option value="Mie">Miércoles</option>
+                <option value="Jue">Jueves</option>
+                <option value="Vie">Viernes</option>
+              </select>
+              <button type="button" id="btn-copiar-dia" class="btn-secondary">Copiar a los demás días</button>
+            </div>
+            <button type="button" id="btn-aplicar" class="btn-primary">✨ Aplicar Horario</button>
+          </div>
+          <div id="wizard-errors" class="alert-error hidden"></div>
+        </div>
+      </section>
+
+      <!-- Step 2: Asignaturas -->
+      <section class="glass-card" id="card-asignaturas">
+        <header class="card-header">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Asignaturas del Profesor</h3>
+            <p>Crea tus cursos o materias para asignarlos en la grilla.</p>
+          </div>
+        </header>
+        <div class="card-body">
+          <div class="asig-controls">
+            <input type="text" id="asig-nombre" placeholder="Ej: Matemáticas 8°A" class="input-text" />
+            <div class="input-group">
+              <label>Bloques:</label>
+              <input type="number" id="asig-horas" value="6" min="1" max="40" class="input-small" />
+            </div>
+            <div class="input-group">
+              <label>Color:</label>
+              <select id="asig-color" class="input-select">
+                <option value="#1f78b4">Azul Galeano</option>
+                <option value="#168039">Verde Bosque Galeano</option>
+                <option value="#d32f2f">Rojo Galeano</option>
+                <option value="#e6ab09">Amarillo Dorado Galeano</option>
+                <option value="#2b2b52">Morado Galeano</option>
+                <option value="#3b6fb6">Azul Clásico</option>
+                <option value="#8e44ad">Morado Clásico</option>
+                <option value="#16a085">Verde Azulado</option>
+                <option value="#d35400">Naranjo</option>
+                <option value="#7f8c8d">Gris</option>
+              </select>
+            </div>
+            <button type="button" id="btn-add-asig" class="btn-primary">+ Agregar</button>
+          </div>
+
+          <div id="lista-asig" class="asig-grid"></div>
+        </div>
+      </section>
+
+      <!-- Step 3: Grilla -->
+      <section class="glass-card" id="card-grilla">
+        <header class="card-header">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Marca tus Bloques en la Grilla</h3>
+            <p>Selecciona una categoría de la paleta y haz clic o arrastra sobre las celdas disponibles para pintar.</p>
+          </div>
+        </header>
+        <div class="card-body">
+          <div id="paleta-container" class="paleta-wrapper"></div>
+          
+          <div class="grid-table-wrapper">
+            <table class="schedule-grid" id="grid-edit">
+              <thead>
+                <tr>
+                  <th class="col-bloque">Bloque</th>
+                  <th class="col-hora">Horario</th>
+                  <th>Lunes</th>
+                  <th>Martes</th>
+                  <th>Miércoles</th>
+                  <th>Jueves</th>
+                  <th>Viernes</th>
+                </tr>
+              </thead>
+              <tbody id="grid-edit-tbody">
+                <!-- Generado por JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="validacion-asig" class="validacion-box"></div>
+
+          <div class="optimize-bar">
+            <button type="button" id="btn-optimizar" class="btn-glow">🚀 Optimizar Horario (Maximizar Preparación)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4: Resultados -->
+      <section class="glass-card hidden" id="card-resultado">
+        <header class="card-header">
+          <span class="step-num">4</span>
+          <div>
+            <h3>Horario Optimizado y Resumen</h3>
+            <p>El algoritmo ha asignado las horas de preparación de forma óptima. <strong>Puedes escribir o editar el curso/detalle directamente dentro de cada celda</strong> antes de descargar el PDF.</p>
+          </div>
+        </header>
+        <div class="card-body">
+          <div id="resumen-metrics" class="metrics-grid"></div>
+          <div id="resumen-alertas"></div>
+
+          <div class="grid-table-wrapper" style="margin-top: 20px;">
+            <table class="schedule-grid" id="grid-result">
+              <thead>
+                <tr>
+                  <th class="col-bloque">Bloque</th>
+                  <th class="col-hora">Horario</th>
+                  <th>Lunes</th>
+                  <th>Martes</th>
+                  <th>Miércoles</th>
+                  <th>Jueves</th>
+                  <th>Viernes</th>
+                </tr>
+              </thead>
+              <tbody id="grid-result-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="tabla-horas-detalle" class="detalle-box"></div>
+
+          <div class="pdf-bar">
+            <button type="button" id="btn-pdf" class="btn-primary btn-large">📄 Descargar PDF Imprimible</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
